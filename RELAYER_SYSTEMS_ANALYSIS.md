@@ -78,32 +78,58 @@ Both systems can coexist and serve different purposes:
 
 ```mermaid
 graph TB
-    subgraph Setup["🚀 System Setup Phase"]
-        S1["Setup without privacy<br/>🔓 Using original relayer"]
-        S2["Setup with privacy<br/>🔒 Using privacy gas"]
+    subgraph SecureSetup["🛡️ SECURE SYSTEM SETUP"]
+        S1["🔒 Privacy-First Setup<br/>🧮 Anonymous Identity<br/>🕶️ Zero Linkage"]
+        S2["🛡️ Secure Setup<br/>🔐 Client-Side Encryption<br/>📝 Commitment-Based Storage"]
     end
     
-    subgraph Usage["💰 Transaction Phase"]
-        U1["Centralized gasless<br/>🏢 Original relayer"]
-        U2["Anonymous gasless<br/>🕶️ Privacy gas"]
-        U3["User pays gas<br/>👤 Direct transaction"]
+    subgraph TransactionExecution["⚡ SECURE TRANSACTION EXECUTION"]
+        U1["🕶️ Anonymous Gas Execution<br/>🧮 ZK Proof Verification<br/>🏊 Privacy Pool Sponsorship"]
+        U2["🔐 Secure Direct Execution<br/>🔑 Hardware Wallet Support<br/>✅ Integrity Verification"]
+        U3["🎯 Hybrid Execution<br/>📊 Context-Aware Privacy<br/>🛡️ Selective Anonymity"]
     end
     
-    subgraph Apps["🚀 Application Layer"]
-        A1["Public dApps<br/>📊 Portfolio trackers"]
-        A2["Privacy dApps<br/>🔒 Anonymous DeFi"]
-        A3["Hybrid dApps<br/>🎭 Mixed functionality"]
+    subgraph SecureApplications["🚀 PRIVACY-AWARE APPLICATION LAYER"]
+        A1["📊 Portfolio Analytics<br/>🔍 Viewing Permissions<br/>🔒 Data Protection"]
+        A2["🔐 Private DeFi<br/>🕶️ Anonymous Operations<br/>🧮 ZK Proof Integration"]
+        A3["🛡️ Security-First dApps<br/>🎭 Granular Permissions<br/>🔐 Full Privacy Control"]
     end
     
+    subgraph PrivacyFeatures["🕶️ PRIVACY & SECURITY FEATURES"]
+        P1["📝 Commitment-Based Storage<br/>🔒 No Direct Linkage<br/>✅ Anonymous Verification"]
+        P2["🔐 Client-Side Encryption<br/>🔑 User-Controlled Keys<br/>🛡️ AES-GCM Protection"]
+        P3["🧮 ZK Proof System<br/>❌ Zero Knowledge Leakage<br/>✅ Anonymous Authentication"]
+    end
+    
+    %% Setup to Execution Flow
     S1 --> U1
     S2 --> U2
-    S1 --> U2
+    S1 --> U3
     S2 --> U1
     
-    U1 --> A1
-    U2 --> A2
+    %% Execution to Applications
+    U1 --> A2
+    U2 --> A1
+    U3 --> A3
     U1 --> A3
     U2 --> A3
+    
+    %% Privacy Feature Integration
+    S1 --> P1
+    S2 --> P2
+    U1 --> P3
+    P1 --> P3
+    P2 --> P3
+    
+    %% Security Flow
+    P1 -.->|"Anonymous Operations"| U1
+    P2 -.->|"Protects Data"| U2
+    P3 -.->|"Validates Access"| A2
+    
+    %% Application Security
+    A1 -.->|"Uses"| P2
+    A2 -.->|"Requires"| P3
+    A3 -.->|"Integrates"| P1
 ```
 
 ### **Use Case Mapping**

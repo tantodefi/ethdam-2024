@@ -77,21 +77,44 @@ function enterPrivacyPoolDemo(semaphoreIdentity: SemaphoreIdentity) {
 
 ```mermaid
 graph TD
-    A[EVMAuth Keystore] --> B[Generate Semaphore Identity]
-    B --> C[Join Privacy Pool]
-    C --> D[Deposit Gas Credits]
-    D --> E[ZK-Proof Gas Authorization]
-    E --> F[Execute Stealth Transaction]
+    A["🔐 Secure EVMAuth Keystore<br/>Commitment-Based Storage<br/>Private Key Management"] --> B["🧮 Generate Semaphore Identity<br/>Anonymous Membership<br/>Zero Identity Leakage"]
+    B --> C["🏊 Join Privacy Pool<br/>Anonymous Pool Entry<br/>ZK Membership Proof"]
+    C --> D["🔋 Deposit Gas Credits<br/>Commitment-Based Tracking<br/>Anonymous Deposits"]
+    D --> E["⚡ ZK-Proof Gas Authorization<br/>Anonymous Verification<br/>Membership Validation"]
+    E --> F["🕶️ Execute Stealth Transaction<br/>Complete Anonymity<br/>Privacy-Preserving Execution"]
     
-    subgraph "Prepaid Gas System"
-        G[Paymaster Contract]
-        H[Semaphore Verifier]
-        I[Privacy Pool]
+    subgraph PrivacyGasSystem["🛡️ SECURE PRIVACY GAS SYSTEM"]
+        G["💳 Anonymous Paymaster<br/>ZK Proof Verification<br/>Gas Sponsorship"]
+        H["🧮 Semaphore Verifier<br/>Anonymous Membership<br/>Zero Knowledge Validation"]
+        I["🏊 Privacy Pool<br/>Anonymous Deposit Pool<br/>Commitment-Based Management"]
     end
     
+    subgraph EvmAuthIntegration["🎫 EVMAUTH PRIVACY INTEGRATION"]
+        J["📝 Commitment Generation<br/>Hash(semaphoreSecret + salt)<br/>Anonymous Identity Storage"]
+        K["🔒 Client-Side Encryption<br/>AES-GCM Protection<br/>User-Controlled Keys"]
+        L["✅ Integrity Verification<br/>Tamper Detection<br/>Secure Storage"]
+    end
+    
+    %% Core Flow Connections
     C --> I
     E --> G
     E --> H
+    
+    %% EVMAuth Integration
+    B --> J
+    J --> K
+    K --> L
+    L --> D
+    
+    %% Security Flow
+    J -.->|"Anonymous Commitment"| I
+    K -.->|"Protects Secrets"| H
+    L -.->|"Verifies Integrity"| G
+    
+    %% Privacy Protection
+    I -.->|"Pool Membership"| H
+    H -.->|"ZK Validation"| G
+    G -.->|"Anonymous Execution"| F
 ```
 
 ---

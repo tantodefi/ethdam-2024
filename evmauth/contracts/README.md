@@ -8,36 +8,52 @@ Smart contract implementation for the EVMAuth stealth permission system.
 
 ```mermaid
 graph TB
-    subgraph Core[EVMAuth Core Contracts]
-        Registry[🎫 StealthPermissionRegistry<br/>Main permission management contract]
-        Derivation[🔍 ViewingKeyDerivation<br/>Secure stealth address derivation]
-        BaseERC1155[📋 EVMAuthBaseERC1155<br/>Base ERC-1155 functionality]
-        ExpiringERC1155[⏰ EVMAuthExpiringERC1155<br/>Time-based token expiry]
-        AccessControl[🛡️ EVMAuthAccessControl<br/>Role-based access control]
+    subgraph SecureCore["🛡️ SECURE EVMAUTH CORE CONTRACTS"]
+        SecureRegistry["🎫 SecureStealthPermissionRegistry<br/>Privacy-First Permission Management<br/>Commitment-Based Storage<br/>Immutable Contract"]
+        SecureDerivation["🔍 ViewingKeyDerivation<br/>Secure Address Derivation<br/>ZK Proof Integration<br/>Anonymous Verification"]
+        BaseERC1155["📋 EVMAuthBaseERC1155<br/>Base ERC-1155 Functionality<br/>Token Metadata Management<br/>Secure Token Operations"]
+        ExpiringERC1155["⏰ EVMAuthExpiringERC1155<br/>Time-Limited Token System<br/>Automatic Expiry<br/>Usage-Based Limits"]
+        AccessControl["🛡️ EVMAuthAccessControl<br/>Role-Based Security<br/>Permission Validation<br/>Access Management"]
         
-        Registry --> ExpiringERC1155
+        SecureRegistry --> ExpiringERC1155
         ExpiringERC1155 --> BaseERC1155
         BaseERC1155 --> AccessControl
-        Derivation --> Registry
+        SecureDerivation --> SecureRegistry
     end
     
-    subgraph Interface[Interface Contracts]
-        IKeystore[🔑 IKeystore<br/>Interface to existing keystore]
-        IUltraVerifier[✅ IUltraVerifier<br/>Interface to ZK verifier]
-        IViewingKeyDerivation[👁️ IViewingKeyDerivation<br/>Derivation interface]
+    subgraph SecureInterfaces["🔗 SECURE INTERFACE LAYER"]
+        IKeystore["🔑 IKeystore<br/>Secure Keystore Interface<br/>Merkle Tree Integration<br/>Anonymous Registration"]
+        IUltraVerifier["✅ IUltraVerifier<br/>ZK Verifier Interface<br/>Noir Proof Validation<br/>Anonymous Verification"]
+        IViewingKeyDerivation["👁️ IViewingKeyDerivation<br/>Derivation Interface<br/>Secure Address Generation<br/>Privacy Protection"]
         
-        Registry --> IKeystore
-        Derivation --> IUltraVerifier
-        Derivation --> IViewingKeyDerivation
+        SecureRegistry --> IKeystore
+        SecureDerivation --> IUltraVerifier
+        SecureDerivation --> IViewingKeyDerivation
     end
     
-    subgraph Privacy[Privacy Gas Layer]
-        PrivacyRelay[🔋 PrivacyGasRelay<br/>Anonymous transaction execution]
-        IPrepaidGas[🏊 IPrepaidGasPool<br/>Interface to privacy pools]
+    subgraph PrivacyLayer["🕶️ PRIVACY & ANONYMITY LAYER"]
+        PrivacyRelay["🔋 PrivacyGasRelay<br/>Anonymous Transaction Execution<br/>ZK Proof Verification<br/>Semaphore Integration"]
+        IPrepaidGas["🏊 IPrepaidGasPool<br/>Anonymous Pool Interface<br/>Privacy Gas Management<br/>Commitment Tracking"]
         
-        PrivacyRelay --> Registry
+        PrivacyRelay --> SecureRegistry
         PrivacyRelay --> IPrepaidGas
     end
+    
+    subgraph SecurityFeatures["🛡️ SECURITY FEATURES"]
+        CommitmentSystem["📝 Commitment-Based Storage<br/>Hash(data + salt + timestamp)<br/>No Direct Linkage<br/>Anonymous Verification"]
+        ClientEncryption["🔒 Client-Side Encryption<br/>AES-GCM Protection<br/>User-Controlled Keys<br/>Web Crypto API"]
+        ZKProofSystem["🧮 ZK Proof Integration<br/>Anonymous Authentication<br/>Membership Verification<br/>Zero Knowledge Validation"]
+    end
+    
+    %% Security Integration
+    SecureRegistry --> CommitmentSystem
+    SecureDerivation --> ZKProofSystem
+    PrivacyRelay --> ClientEncryption
+    
+    %% Privacy Protection Flow
+    CommitmentSystem -.->|"Anonymous Storage"| SecureRegistry
+    ZKProofSystem -.->|"Validates"| SecureDerivation
+    ClientEncryption -.->|"Protects"| PrivacyRelay
     
     subgraph External[External Contracts]
         Keystore[🗂️ Keystore Contract<br/>Your existing stealth keystore]

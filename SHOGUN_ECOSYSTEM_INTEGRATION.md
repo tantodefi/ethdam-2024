@@ -122,49 +122,70 @@ class ShogunRelayIntegration {
 
 ## 🏗️ **Complete Integration Architecture**
 
-### **Modular Integration Pattern**
+### **Secure Modular Integration Pattern**
 ```mermaid
 graph TB
-    subgraph YourSystem["🔑 Your Enhanced Stealth Keystore"]
-        Keystore[Keystore.sol]
-        EVMAuth[EVMAuth Contracts]
-        PrivacyGas[Privacy Gas System]
-        Frontend[Frontend4]
+    subgraph SecureStealthSystem["🛡️ SECURE STEALTH KEYSTORE SYSTEM"]
+        SecureKeystore["🔐 Secure Keystore.sol<br/>Commitment-Based Storage<br/>Private Key Management"]
+        SecureEVMAuth["🎫 SecureStealthPermissionRegistry<br/>Anonymous Permission System<br/>Client-Side Encryption"]
+        PrivacyGas["🔋 Privacy Gas System<br/>Anonymous Transaction Execution<br/>ZK Proof Integration"]
+        SecureFrontend["🛡️ Secure Frontend4<br/>Privacy-First Interface<br/>Dual Workflow System"]
     end
     
-    subgraph ShogunCore["🥷 Shogun Ecosystem"]
-        Core[shogun-core<br/>🌐 P2P Framework]
-        StealthPlugin[shogun-stealth-address-plugin<br/>🔐 Deterministic Stealth Keys]
-        BIP44Plugin[shogun-BIP44-plugin<br/>🔄 HD Wallet Management]
-        Contracts[shogun-contracts<br/>⛓️ Smart Contract Infrastructure]
-        Relay[shogun-relay<br/>📡 P2P Transaction Relay]
+    subgraph ShogunEcosystem["🥷 SHOGUN DECENTRALIZED ECOSYSTEM"]
+        ShogunCore["🌐 shogun-core<br/>P2P Framework Foundation<br/>Gun.js Integration<br/>Decentralized Architecture"]
+        StealthPlugin["🔐 shogun-stealth-address-plugin<br/>Deterministic Stealth Generation<br/>P2P Key Synchronization<br/>Cross-Device Compatibility"]
+        BIP44Plugin["🔄 shogun-BIP44-plugin<br/>HD Wallet Management<br/>Hierarchical Key Derivation<br/>Multi-Account Support"]
+        ShogunContracts["⛓️ shogun-contracts<br/>Smart Contract Infrastructure<br/>Decentralized Deployment<br/>Contract Synchronization"]
+        ShogunRelay["📡 shogun-relay<br/>P2P Transaction Relay<br/>Decentralized Broadcasting<br/>Anonymous Submission"]
     end
     
-    subgraph Integration["🔗 Integration Layer"]
-        StealthSync[Stealth Key Synchronization]
-        RelayAdapter[P2P Relay Adapter]
-        HDManager[Hierarchical Account Manager]
-        ContractBridge[Contract Bridge]
+    subgraph SecureIntegration["🔗 SECURE INTEGRATION LAYER"]
+        PrivacyStealth["🕶️ Privacy-First Stealth Sync<br/>Anonymous Key Coordination<br/>Zero Identity Leakage<br/>Commitment-Based Updates"]
+        SecureRelay["🛡️ Secure P2P Relay<br/>ZK Proof Integration<br/>Anonymous Transaction Pool<br/>Privacy Gas Coordination"]
+        EncryptedHD["🔒 Encrypted HD Manager<br/>Client-Side Key Management<br/>Cross-Device Encryption<br/>Secure Multi-Account"]
+        ContractSecurity["🔐 Secure Contract Bridge<br/>Privacy-Preserving Integration<br/>Anonymous Contract Calls<br/>Commitment Verification"]
     end
     
-    YourSystem --> Integration
-    ShogunCore --> Integration
+    subgraph PrivacyFeatures["🕶️ ENHANCED PRIVACY FEATURES"]
+        P2PPrivacy["🌐 P2P Privacy Network<br/>Decentralized Communication<br/>Anonymous Peer Discovery<br/>Encrypted Data Sync"]
+        CrossDevice["📱 Cross-Device Security<br/>Encrypted Multi-Device Sync<br/>Secure Key Sharing<br/>Identity Protection"]
+        DistributedRelay["📡 Distributed Relay Network<br/>Anonymous Transaction Pool<br/>Decentralized Gas Sponsorship<br/>Privacy-First Broadcasting"]
+    end
     
-    StealthSync --> StealthPlugin
-    StealthSync --> Keystore
+    %% Core System Integration
+    SecureStealthSystem --> SecureIntegration
+    ShogunEcosystem --> SecureIntegration
     
-    RelayAdapter --> Relay
-    RelayAdapter --> EVMAuth
+    %% Secure Integration Connections
+    PrivacyStealth --> StealthPlugin
+    PrivacyStealth --> SecureKeystore
     
-    HDManager --> BIP44Plugin
-    HDManager --> PrivacyGas
+    SecureRelay --> ShogunRelay
+    SecureRelay --> SecureEVMAuth
     
-    ContractBridge --> Contracts
-    ContractBridge --> Frontend
+    EncryptedHD --> BIP44Plugin
+    EncryptedHD --> PrivacyGas
     
-    style ShogunCore fill:#e8f5e8,stroke:#2e7d32
-    style YourSystem fill:#e3f2fd,stroke:#1976d2
-    style Integration fill:#fff3e0,stroke:#ef6c00
+    ContractSecurity --> ShogunContracts
+    ContractSecurity --> SecureFrontend
+    
+    %% Privacy Feature Integration
+    SecureIntegration --> PrivacyFeatures
+    
+    PrivacyStealth --> P2PPrivacy
+    EncryptedHD --> CrossDevice
+    SecureRelay --> DistributedRelay
+    
+    %% Enhanced Security Flow
+    P2PPrivacy -.->|"Anonymous Communication"| PrivacyStealth
+    CrossDevice -.->|"Secure Sync"| EncryptedHD
+    DistributedRelay -.->|"Privacy Broadcasting"| SecureRelay
+    
+    %% Core Privacy Protection
+    PrivacyGas -.->|"Anonymous Gas"| DistributedRelay
+    SecureEVMAuth -.->|"Permission Verification"| ContractSecurity
+    SecureKeystore -.->|"Commitment Updates"| P2PPrivacy
 ```
 
 ---

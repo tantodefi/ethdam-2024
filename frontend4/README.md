@@ -70,53 +70,69 @@ npm run deploy:sepolia
 npm run dev
 ```
 
-## 🏗️ Frontend Architecture
+## 🏗️ Secure Frontend Architecture
 
 ```mermaid
 graph TB
-    subgraph Frontend4[Frontend4 Architecture]
+    subgraph SecureFrontend["🛡️ SECURE FRONTEND4 ARCHITECTURE"]
         direction TB
         
-        subgraph Core[Core Components]
-            HomePage[📄 page.tsx<br/>Main application page]
-            Layout[🏗️ layout.tsx<br/>Web3Provider + MainProvider]
+        subgraph Core["🎯 CORE SECURE COMPONENTS"]
+            HomePage["📄 page.tsx<br/>🛡️ Secure Application Interface<br/>🔄 Dual Workflow Selector<br/>📊 Security Status Display"]
+            Layout["🏗️ layout.tsx<br/>🌐 Web3Provider Integration<br/>🔐 Secure Context Setup"]
         end
         
-        subgraph Original[Original Stealth Keystore]
-            GenerateKeys[🔑 GenerateKeys<br/>Create key pairs]
-            SetSpendingKeys[💰 SetSpendingKeys<br/>Register in keystore]
-            GenerateStealthAccounts[👤 GenerateStealthAccounts<br/>Deploy stealth safes]
-            ApproveTransaction[✅ ApproveTransaction<br/>Sign and execute txs]
+        subgraph SecureWorkflow["🔐 SECURE STEALTH WORKFLOW"]
+            SecurePermissions["🛡️ SecurePermissionManager<br/>🔐 Client-Side Encryption<br/>📝 Commitment Generation<br/>✅ Integrity Verification"]
+            CompleteWorkflow["🎯 CompleteStealthWorkflow<br/>📋 9-Step Secure Process<br/>🔒 Privacy-First Setup<br/>⚡ Anonymous Operations"]
+            PrivacyWorkflow["🕶️ PrivacyFirstWorkflow<br/>🔋 Privacy Gas Bootstrap<br/>🧮 Anonymous System Setup<br/>🛡️ Maximum Privacy Protection"]
         end
         
-        subgraph EVMAuth[New EVMAuth Integration]
-            EVMAuthIntegration[🎫 EVMAuthKeystoreIntegration<br/>Main integration component]
-            PermissionManager[⚙️ PermissionManager<br/>Grant permissions to apps]
-            PermissionGrantList[📋 PermissionGrantList<br/>View active grants]
-            useStealthPermissions[🔗 useStealthPermissions<br/>Contract interaction hook]
+        subgraph SecureIntegration["🎫 SECURE EVMAUTH INTEGRATION"]
+            SecureHooks["🔗 useSecureStealthPermissions<br/>🔒 AES-GCM Encryption<br/>📝 Commitment-Based Operations<br/>🛡️ Web Crypto API Integration"]
+            StorageManager["💾 SecureStorageManager<br/>🔑 PBKDF2 Key Derivation<br/>🔒 Client-Side Encryption<br/>✅ Tamper Detection"]
+            PermissionUI["🎫 Permission Interface<br/>⏰ Time-Limited Grants<br/>🔢 Usage-Based Limits<br/>🚫 Instant Revocation"]
         end
         
-        subgraph Web3[Web3 Infrastructure]
-            Web3Provider[🌐 Web3Provider<br/>Wagmi + RainbowKit setup]
-            WalletConnection[💳 Wallet Connection<br/>MetaMask WalletConnect etc]
+        subgraph Web3Infrastructure["🌐 WEB3 INFRASTRUCTURE"]
+            SecureWeb3["🛡️ Secure Web3Provider<br/>🌐 Wagmi + RainbowKit<br/>🔐 Signature-Based Encryption<br/>💳 Hardware Wallet Support"]
+            WalletIntegration["💳 Secure Wallet Integration<br/>📝 Deterministic Message Signing<br/>🔑 Key Derivation<br/>✅ Signature Verification"]
         end
         
+        subgraph PrivacyFeatures["🕶️ PRIVACY FEATURES"]
+            AnonymousOps["🕶️ Anonymous Operations<br/>🧮 ZK Proof Generation<br/>🔒 Identity Protection<br/>❌ Zero Linkage"]
+            CommitmentSystem["📝 Commitment System<br/>Hash(data + salt + timestamp)<br/>🔒 No Direct Storage<br/>✅ Cryptographic Integrity"]
+            PrivacyGas["🔋 Privacy Gas Integration<br/>🏊 Anonymous Pool Access<br/>🧮 Semaphore Identity<br/>⚡ ZK Gas Sponsorship"]
+        end
+        
+        %% Core Architecture Flow
         Layout --> HomePage
-        HomePage --> GenerateKeys
-        HomePage --> SetSpendingKeys
-        HomePage --> GenerateStealthAccounts
-        HomePage --> ApproveTransaction
-        HomePage --> EVMAuthIntegration
+        HomePage --> SecurePermissions
+        HomePage --> CompleteWorkflow
+        HomePage --> PrivacyWorkflow
         
-        EVMAuthIntegration --> PermissionManager
-        EVMAuthIntegration --> PermissionGrantList
-        PermissionManager --> useStealthPermissions
-        PermissionGrantList --> useStealthPermissions
+        %% Secure Integration Flow
+        SecurePermissions --> SecureHooks
+        CompleteWorkflow --> SecureHooks
+        PrivacyWorkflow --> SecureHooks
+        SecureHooks --> StorageManager
+        SecureHooks --> PermissionUI
         
-        Layout --> Web3Provider
-        Web3Provider --> WalletConnection
+        %% Web3 Integration
+        Layout --> SecureWeb3
+        SecureWeb3 --> WalletIntegration
+        SecureHooks --> WalletIntegration
         
-        useStealthPermissions -.-> WalletConnection
+        %% Privacy Feature Integration
+        SecureHooks --> AnonymousOps
+        StorageManager --> CommitmentSystem
+        PermissionUI --> PrivacyGas
+        
+        %% Security Flow
+        WalletIntegration -.->|"Signs"| StorageManager
+        StorageManager -.->|"Encrypts"| CommitmentSystem
+        CommitmentSystem -.->|"Verifies"| AnonymousOps
+        AnonymousOps -.->|"Executes"| PrivacyGas
     end
     
     subgraph External[External Contracts]
@@ -158,56 +174,83 @@ graph TB
 
 ## 🔐 The 6 Permission Types Explained
 
-### Permission System Architecture
+### Secure Permission System Architecture
 
 ```mermaid
 graph TB
-    subgraph Tokens[Permission Token Types ERC-1155]
-        P1[👁️ Type 1 VIEWING<br/>Derive stealth addresses<br/>Read-only access<br/>Portfolio tracking]
-        P2[📊 Type 2 ANALYTICS<br/>Transaction history<br/>Public blockchain data<br/>Tax reporting services]
-        P3[🔐 Type 3 PROOF<br/>Generate ZK proofs<br/>Prove key ownership<br/>DeFi integrations]
-        P4[📡 Type 4 RELAYER<br/>Submit transactions<br/>Gasless operations<br/>Automation services]
-        P5[⭐ Type 5 API_PREMIUM<br/>Enhanced service levels<br/>Priority access<br/>Advanced features]
+    subgraph SecurePermissionSystem["🎫 SECURE PERMISSION TOKEN SYSTEM"]
+        P1["👁️ VIEWING (Type 1)<br/>🔍 Derive Stealth Addresses<br/>📊 Portfolio Scanning<br/>🔒 Read-Only Access<br/>⏰ Time-Limited"]
+        P2["📊 ANALYTICS (Type 2)<br/>📈 Transaction History<br/>🔍 Pattern Analysis<br/>📋 Behavior Insights<br/>🔒 Public Data Only"]
+        P3["🔐 PROOF (Type 3)<br/>🧮 ZK Proof Generation<br/>✅ Anonymous Verification<br/>🔐 Cryptographic Operations<br/>❌ No Key Exposure"]
+        P4["📡 RELAYER (Type 4)<br/>⚡ Transaction Submission<br/>🔋 Gas Sponsorship<br/>🤖 Automated Execution<br/>🔒 Pre-Approved Limits"]
+        P5["⭐ PREMIUM (Type 5)<br/>🚀 Enhanced API Access<br/>📈 Higher Rate Limits<br/>⭐ Advanced Features<br/>💎 Priority Processing"]
+        P6["🔋 PRIVACY GAS (Type 6)<br/>🕶️ Anonymous Sponsorship<br/>🧮 ZK Pool Membership<br/>⚡ Private Execution<br/>🏊 Pool Access Rights"]
     end
     
-    subgraph Attributes[Permission Attributes]
-        Duration[⏰ Time-Limited<br/>Expires after N seconds]
-        Uses[🔢 Usage-Limited<br/>Max N operations]
-        Revocable[🚫 Revocable<br/>User can revoke anytime]
-        NonTransferable[🔒 Non-Transferable<br/>Bound to specific app]
+    subgraph SecureAttributes["🛡️ SECURITY ATTRIBUTES"]
+        CommitmentBased["📝 Commitment-Based<br/>Hash(app + request + salt)<br/>🔒 No Direct App Linkage<br/>✅ Anonymous Verification"]
+        TimeRestricted["⏰ Time-Restricted<br/>Automatic Expiration<br/>⌛ No Permanent Access<br/>🔄 Renewable Grants"]
+        UsageLimited["🔢 Usage-Limited<br/>Finite Operation Count<br/>📊 Automatic Tracking<br/>🛑 Self-Terminating"]
+        InstantRevocation["🚫 Instant Revocation<br/>User-Controlled Termination<br/>⚡ Immediate Effect<br/>🔒 Zero Grace Period"]
     end
     
-    subgraph Lifecycle[Grant Lifecycle]
-        Request[📝 1 App Requests<br/>Specifies permission type and limits]
-        Review[👀 2 User Reviews<br/>Sees app name permissions limits]
-        Grant[✅ 3 User Grants<br/>Mints ERC-1155 token to app]
-        Use[🔄 4 App Uses<br/>Consumes permission uses]
-        Expire[⌛ 5 Auto Expire<br/>Time usage limits reached]
-        Revoke[🛑 6 Manual Revoke<br/>User terminates early]
+    subgraph SecureLifecycle["🔐 SECURE GRANT LIFECYCLE"]
+        AnonymousRequest["📝 1. Anonymous Request<br/>🕶️ App Commitment Creation<br/>📋 Permission Specification<br/>⏰ Duration + Usage Limits"]
+        PrivateReview["👀 2. Private Review<br/>🛡️ Security Dashboard Display<br/>📊 Risk Assessment<br/>🔍 Permission Analysis"]
+        SecureGrant["✅ 3. Secure Grant<br/>🎫 ERC-1155 Token Mint<br/>📝 Commitment Storage<br/>🔒 Private Mapping"]
+        AnonymousUse["🔄 4. Anonymous Use<br/>🧮 ZK Proof Validation<br/>📊 Usage Tracking<br/>🔐 Identity Protection"]
+        AutoExpire["⌛ 5. Auto-Expire<br/>⏰ Time Limit Reached<br/>🔢 Usage Exhausted<br/>🔄 Automatic Cleanup"]
+        InstantRevoke["🛑 6. Instant Revoke<br/>👤 User-Initiated<br/>⚡ Immediate Termination<br/>🗑️ Complete Removal"]
     end
     
-    subgraph Security[Security Model]
-        BasePermissions[🎫 Base Permissions Required<br/>User must prove keystore ownership]
-        ZKProof[🔐 ZK Proof Validation<br/>Apps prove legitimate access]
-        AddressValidation[✅ Address Validation<br/>Deterministic derivation]
-        UsageTracking[📊 Usage Tracking<br/>Prevent over-consumption]
+    subgraph SecurityModel["🛡️ PRIVACY-FIRST SECURITY MODEL"]
+        CommitmentVerification["📝 Commitment Verification<br/>Hash-Based Authentication<br/>🔒 No Identity Exposure<br/>✅ Cryptographic Proof"]
+        ZKProofValidation["🧮 ZK Proof Validation<br/>Anonymous Ownership<br/>❌ Zero Knowledge Leakage<br/>🔐 Membership Proof"]
+        ClientSideEncryption["🔒 Client-Side Encryption<br/>AES-GCM Protected Data<br/>🔑 User-Controlled Keys<br/>🛡️ Web Crypto API"]
+        IntegrityVerification["✅ Integrity Verification<br/>Tamper Detection<br/>🔍 Automatic Validation<br/>🛡️ Data Protection"]
     end
     
-    P1 --> Duration
-    P2 --> Duration
-    P3 --> Duration
-    P4 --> Duration
-    P5 --> Duration
+    %% Permission System Connections
+    P1 --> CommitmentBased
+    P2 --> CommitmentBased
+    P3 --> CommitmentBased
+    P4 --> CommitmentBased
+    P5 --> CommitmentBased
+    P6 --> CommitmentBased
     
-    Duration --> Uses
-    Uses --> Revocable
-    Revocable --> NonTransferable
+    %% Security Attributes
+    CommitmentBased --> TimeRestricted
+    TimeRestricted --> UsageLimited
+    UsageLimited --> InstantRevocation
     
-    Request --> Review
-    Review --> Grant
-    Grant --> Use
-    Use --> Expire
-    Grant --> Revoke
+    %% Lifecycle Flow
+    AnonymousRequest --> PrivateReview
+    PrivateReview --> SecureGrant
+    SecureGrant --> AnonymousUse
+    AnonymousUse --> AutoExpire
+    SecureGrant --> InstantRevoke
+    
+    %% Security Model Integration
+    AnonymousRequest --> CommitmentVerification
+    SecureGrant --> ZKProofValidation
+    AnonymousUse --> ClientSideEncryption
+    AutoExpire --> IntegrityVerification
+    
+    %% Privacy Protection Flow
+    P6 -.->|"Anonymous Gas"| ZKProofValidation
+    CommitmentVerification -.->|"Validates"| AnonymousUse
+    ClientSideEncryption -.->|"Protects"| CommitmentBased
+    
+    %% Styling
+    classDef permissions fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    classDef attributes fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    classDef lifecycle fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    classDef security fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    
+    class P1,P2,P3,P4,P5,P6 permissions
+    class CommitmentBased,TimeRestricted,UsageLimited,InstantRevocation attributes
+    class AnonymousRequest,PrivateReview,SecureGrant,AnonymousUse,AutoExpire,InstantRevoke lifecycle
+    class CommitmentVerification,ZKProofValidation,ClientSideEncryption,IntegrityVerification security
     
     Grant --> BasePermissions
     Use --> ZKProof

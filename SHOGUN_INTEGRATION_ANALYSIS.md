@@ -198,36 +198,65 @@ class DistributedEVMAuth extends StealthPermissionRegistry {
 
 ## 🎯 **Specific Integration Architecture**
 
-### **Hybrid Centralized-Decentralized Pattern**
+### **Secure Decentralized Architecture Pattern**
 ```mermaid
 graph TB
-    subgraph Current["🏢 Current Centralized Components"]
-        AWS[AWS Lambda Relayer]
-        Browser[Browser Storage Only]
-        External[External Privacy Pools]
+    subgraph SecureArchitecture["🛡️ SECURE DECENTRALIZED ARCHITECTURE"]
+        P2PRelay["🌐 Secure P2P Relay Network<br/>Gun.js Distributed Broadcasting<br/>Anonymous Transaction Pool<br/>ZK Proof Integration"]
+        DistributedStorage["💾 Encrypted Distributed Storage<br/>Client-Side Encryption<br/>Multi-Device Sync<br/>Commitment-Based Updates"]
+        PrivacyCoordination["🕶️ Privacy-First Coordination<br/>Anonymous Pool Management<br/>ZK Identity Coordination<br/>Decentralized Gas Pool"]
+        CrossDeviceSync["📱 Secure Multi-Device Sync<br/>Encrypted Key Sharing<br/>Privacy-Preserving Updates<br/>Identity Protection"]
     end
     
-    subgraph Enhanced["🌐 Enhanced with Shogun"]
-        GunRelay[Gun.js P2P Relayer Network]
-        GunStorage[Distributed Keystore Storage]  
-        GunPrivacy[P2P Privacy Coordination]
-        GunSync[Multi-device Synchronization]
+    subgraph SecureOnChain["⛓️ SECURE ON-CHAIN INFRASTRUCTURE"]
+        SecureKeystore["🔐 Secure Keystore.sol<br/>Commitment-Based Storage<br/>Private Mappings Only<br/>Anonymous Registration"]
+        SecureEVMAuth["🎫 SecureStealthPermissionRegistry<br/>Privacy-First Permissions<br/>Client-Side Encryption<br/>ZK Proof Validation"]
+        SecurePrivacyGas["🔋 Secure Privacy Gas System<br/>Anonymous Pool Management<br/>ZK Membership Proofs<br/>Commitment Tracking"]
     end
     
-    subgraph OnChain["⛓️ On-Chain (Unchanged)"]
-        Keystore[Keystore.sol]
-        EVMAuth[EVMAuth Contracts]
-        PrivacyGas[Privacy Gas Contracts]
+    subgraph PrivacyEnhancements["🕶️ ENHANCED PRIVACY FEATURES"]
+        AnonymousComm["🌐 Anonymous Communication<br/>P2P Encrypted Channels<br/>Identity-Free Messaging<br/>Secure Peer Discovery"]
+        ZKCoordination["🧮 ZK Coordination Layer<br/>Anonymous Pool Management<br/>Privacy-Preserving Sync<br/>Zero Knowledge Updates"]
+        DistributedPrivacy["🔒 Distributed Privacy Pool<br/>Decentralized Gas Management<br/>Anonymous Sponsorship<br/>Cross-Network Privacy"]
     end
-        
-    GunRelay --> OnChain
-    GunStorage --> OnChain
-    GunPrivacy --> OnChain
-    GunSync --> GunStorage
     
-    style Enhanced fill:#e8f5e8,stroke:#2e7d32
-    style Current fill:#ffecb3,stroke:#f57c00
-    style OnChain fill:#e3f2fd,stroke:#1976d2
+    subgraph IntegrationLayer["🔗 SECURE INTEGRATION LAYER"]
+        P2PAdapter["📡 P2P Network Adapter<br/>Secure Protocol Bridge<br/>Privacy-Preserving Interface<br/>Anonymous Communication"]
+        StorageManager["💾 Secure Storage Manager<br/>Encrypted Data Management<br/>Distributed Backup<br/>Client-Side Control"]
+        PrivacyManager["🛡️ Privacy Coordination Manager<br/>Anonymous Identity Management<br/>ZK Proof Coordination<br/>Secure Multi-Device"]
+    end
+    
+    %% Core Architecture Connections
+    SecureArchitecture --> IntegrationLayer
+    IntegrationLayer --> SecureOnChain
+    
+    %% Secure Integration
+    P2PRelay --> P2PAdapter
+    DistributedStorage --> StorageManager
+    PrivacyCoordination --> PrivacyManager
+    CrossDeviceSync --> StorageManager
+    
+    %% On-Chain Integration
+    P2PAdapter --> SecureKeystore
+    StorageManager --> SecureEVMAuth
+    PrivacyManager --> SecurePrivacyGas
+    
+    %% Privacy Enhancement Integration
+    IntegrationLayer --> PrivacyEnhancements
+    
+    P2PAdapter --> AnonymousComm
+    PrivacyManager --> ZKCoordination
+    StorageManager --> DistributedPrivacy
+    
+    %% Enhanced Security Flow
+    AnonymousComm -.->|"Secure Communication"| P2PRelay
+    ZKCoordination -.->|"Anonymous Proofs"| PrivacyCoordination
+    DistributedPrivacy -.->|"Decentralized Pool"| CrossDeviceSync
+    
+    %% Core Privacy Protection
+    SecureKeystore -.->|"Commitment Updates"| DistributedStorage
+    SecureEVMAuth -.->|"Permission Verification"| P2PRelay
+    SecurePrivacyGas -.->|"Anonymous Gas"| PrivacyCoordination
 ```
 
 ### **Progressive Integration Strategy**

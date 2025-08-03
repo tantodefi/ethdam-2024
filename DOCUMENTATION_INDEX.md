@@ -30,6 +30,11 @@ This index helps you find the right documentation for your needs quickly and eff
 | [**🔄 Relayer Systems Analysis**](./RELAYER_SYSTEMS_ANALYSIS.md) | **Original relayer vs privacy gas + optimal flow** | **Privacy Users** | ✅ **NEW** |
 | [**🥷 Shogun Ecosystem Integration**](./SHOGUN_ECOSYSTEM_INTEGRATION.md) | **Complete modular P2P system with stealth plugins** | **P2P Enthusiasts** | ✅ **NEW** |
 | [**🔗 EVMAuth + Shogun Integration**](./EVMAUTH_SHOGUN_INTEGRATION_STEPS.md) | **Final system architecture with dual relay integration** | **System Architects** | ✅ **NEW** |
+| [**🔐 EVMAuth Secret Management**](./EVMAUTH_SECRET_MANAGEMENT_ARCHITECTURE.md) | **How EVMAuth stores & protects secrets + app access patterns** | **All Developers** | ✅ **NEW** |
+| [**🛡️ Security & Privacy Risk Analysis**](./SECURITY_PRIVACY_RISK_ANALYSIS.md) | **SBT linkage & sensitive data storage risks + mitigations** | **Security Teams** | ✅ **NEW** |
+| [**🔐 Secure Deployment Guide**](./SECURE_DEPLOYMENT_GUIDE.md) | **Deploy privacy-first implementation with all security fixes** | **All Developers** | ✅ **NEW** |
+| [**🎯 Security Fixes Summary**](./SECURITY_FIXES_IMPLEMENTATION_SUMMARY.md) | **Complete implementation summary - ALL VULNERABILITIES FIXED** | **All Users** | ✅ **NEW** |
+| [**🏗️ Complete Secure System Architecture**](./COMPLETE_SECURE_SYSTEM_ARCHITECTURE.md) | **Detailed frontend-to-backend flow with security features explained** | **All Users** | ✅ **NEW** |
 | [**🧪 Dual Workflow Testing**](./DUAL_WORKFLOW_TESTING_SETUP.md) | **Test both current & privacy-first flows in Frontend4** | **All Developers** | ✅ **NEW** |
 | [**⛽ Prepaid Gas Integration**](./PREPAID_GAS_INTEGRATION_GUIDE.md) | Privacy gas sponsorship setup | Advanced Users | ✅ Current |
 | [**🌐 ERC Integration**](./REAL_ERC_INTEGRATION_IMPLEMENTATION.md) | ERC-5564/6538 ecosystem integration | Protocol Devs | ✅ Current |
@@ -40,18 +45,22 @@ This index helps you find the right documentation for your needs quickly and eff
 ## 🎭 **By Use Case**
 
 ### **"I want to understand the system"**
-1. View [**🌟 Complete System Flow Diagram**](./COMPLETE_SYSTEM_FLOW_DIAGRAM.md) - **Visual architecture overview**
-2. Start with [**README.md**](./README.md) - Complete overview
-3. Review [**System Integration Flow**](./COMPLETE_SYSTEM_INTEGRATION_FLOW.md) - Technical details
+1. **🏗️ START HERE:** [**Complete Secure System Architecture**](./COMPLETE_SECURE_SYSTEM_ARCHITECTURE.md) - **Detailed frontend-to-backend flow with security features**
+2. View [**🌟 Complete System Flow Diagram**](./COMPLETE_SYSTEM_FLOW_DIAGRAM.md) - **Visual architecture overview**
+3. Read [**README.md**](./README.md) - Complete overview
+4. **DEEP DIVE:** [**🔐 EVMAuth Secret Management**](./EVMAUTH_SECRET_MANAGEMENT_ARCHITECTURE.md) - **How secrets are stored & protected**
+5. Review [**System Integration Flow**](./COMPLETE_SYSTEM_INTEGRATION_FLOW.md) - Technical details
 
 ### **"I want to deploy the system"**
-1. Read [**DEPLOYMENT_GUIDE.md**](./DEPLOYMENT_GUIDE.md) - Complete deployment process
-2. Use [**Dual Workflow Testing**](./DUAL_WORKFLOW_TESTING_SETUP.md) - **Test both flows during deployment**
-3. Check [**Environment Setup**](./DEPLOYMENT_GUIDE.md#step-1-environment-setup) - Configuration details
+1. **🛡️ SECURE:** [**Secure Deployment Guide**](./SECURE_DEPLOYMENT_GUIDE.md) - **Privacy-first implementation with all security fixes**
+2. **📋 Standard:** [**DEPLOYMENT_GUIDE.md**](./DEPLOYMENT_GUIDE.md) - Original deployment process
+3. Use [**Dual Workflow Testing**](./DUAL_WORKFLOW_TESTING_SETUP.md) - **Test both flows during deployment**
+4. Check [**Environment Setup**](./DEPLOYMENT_GUIDE.md#step-1-environment-setup) - Configuration details
 
 ### **"I want to integrate EVMAuth permissions"**
-1. Study [**evmauth/README.md**](./evmauth/README.md) - Permission system guide
-2. Review [**Permission Types**](./evmauth/README.md#6-permission-types) - Detailed capabilities
+1. **START HERE:** [**🔐 EVMAuth Secret Management**](./EVMAUTH_SECRET_MANAGEMENT_ARCHITECTURE.md) - **Complete architecture & app integration patterns**
+2. Study [**evmauth/README.md**](./evmauth/README.md) - Permission system guide
+3. Review [**Permission Types**](./evmauth/README.md#6-permission-types) - Detailed capabilities
 
 ### **"I want to build a frontend"**
 1. Explore [**frontend4/README.md**](./frontend4/README.md) - Complete application example
@@ -59,9 +68,11 @@ This index helps you find the right documentation for your needs quickly and eff
 3. Check [**Component Architecture**](./frontend4/README.md#technical-architecture) - Implementation details
 
 ### **"I want maximum privacy protection"** ⭐
-1. **START HERE:** [**🔄 Relayer Systems Analysis**](./RELAYER_SYSTEMS_ANALYSIS.md) - **Why privacy gas should be first**
-2. Follow [**Privacy-First Setup Flow**](./README.md#privacy-first-setup-recommended) - Optimal setup order
-3. Review [**Privacy Considerations**](./RELAYER_SYSTEMS_ANALYSIS.md#privacy-analysis) - Identity leakage prevention
+1. **✅ ALL FIXED:** [**🎯 Security Fixes Summary**](./SECURITY_FIXES_IMPLEMENTATION_SUMMARY.md) - **Complete implementation summary - ALL VULNERABILITIES FIXED**
+2. **DEPLOY SECURE:** [**🔐 Secure Deployment Guide**](./SECURE_DEPLOYMENT_GUIDE.md) - **Privacy-first implementation (ALL FIXES INCLUDED)**
+3. **UNDERSTAND RISKS:** [**🛡️ Security & Privacy Risk Analysis**](./SECURITY_PRIVACY_RISK_ANALYSIS.md) - **SBT & data storage risks + mitigations**
+4. **ANALYZE FLOWS:** [**🔄 Relayer Systems Analysis**](./RELAYER_SYSTEMS_ANALYSIS.md) - **Why privacy gas should be first**
+5. Follow [**Privacy-First Setup Flow**](./README.md#privacy-first-setup-recommended) - Optimal setup order
 
 ### **"I want complete decentralization"** 🌐
 1. **EXPLORE:** [**🥷 Shogun Ecosystem Integration**](./SHOGUN_ECOSYSTEM_INTEGRATION.md) - **Complete modular P2P system with stealth plugins**

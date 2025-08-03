@@ -25,52 +25,101 @@ This system **extends existing stealth keystore implementations** with composabl
 
 ```mermaid
 graph TB
-    subgraph Core[🎫 EVMAuth Core Contracts]
-        SPR[StealthPermissionRegistry<br/>🎫 ERC-1155 Permission Tokens]
-        VKD[ViewingKeyDerivation<br/>🔍 Secure Address Derivation]
-        ERC[StealthPermissionRegistryERC<br/>🌐 ERC-5564/6538 Integration]
+    subgraph SecureCore["🛡️ SECURE EVMAUTH CORE"]
+        SPR["SecureStealthPermissionRegistry.sol<br/>🎫 ERC-1155 Permission Tokens<br/>📝 Commitment-Based Storage<br/>🔒 Private Mappings<br/>⚡ Immutable Contract"]
+        VKD["ViewingKeyDerivation.sol<br/>🔍 Secure Address Derivation<br/>🧮 ZK Proof Integration<br/>✅ Anonymous Verification"]
+        PGR["PrivacyGasRelay.sol<br/>⚡ Anonymous Transaction Execution<br/>🕶️ Semaphore Identity Verification<br/>🔋 ZK Gas Sponsorship"]
     end
     
-    subgraph Integration[🔗 Integration Layer]
-        Keystore[Existing Keystore<br/>🔑 Merkle Tree Storage]
-        Verifier[Existing Verifier<br/>✅ ZK Proof Validation]
-        Factory[Existing Factory<br/>🏭 Safe Deployment]
+    subgraph Integration["🔗 KEYSTORE INTEGRATION LAYER"]
+        Keystore["Keystore.sol<br/>🌳 Merkle Tree Public Keys<br/>✅ ZK Proof Validation<br/>📦 Root Authority"]
+        Verifier["UltraVerifier.sol<br/>🧮 Noir ZK Verification<br/>✅ Anonymous Proof Validation<br/>🔐 Cryptographic Security"]
+        Factory["StealthSafeFactory.sol<br/>🏭 Deterministic Safe Deployment<br/>🔐 Private Account Creation<br/>⚡ Gas Optimization"]
     end
     
-    subgraph Permissions[🎭 Permission Types]
-        P1[👁️ Viewing<br/>Address Derivation]
-        P2[📊 Analytics<br/>Transaction History]
-        P3[🔐 Proof<br/>ZK Generation]
-        P4[📡 Relayer<br/>Transaction Relay]
-        P5[⭐ Premium<br/>Enhanced API]
-        P6[🔋 Privacy Gas<br/>Anonymous Sponsorship]
+    subgraph PermissionSystem["🎫 6-TYPE PERMISSION SYSTEM"]
+        P1["👁️ VIEWING (Type 1)<br/>Derive Stealth Addresses<br/>Portfolio Scanning<br/>Read-Only Access"]
+        P2["📊 ANALYTICS (Type 2)<br/>Transaction History Analysis<br/>Pattern Recognition<br/>Behavior Insights"]
+        P3["🔐 PROOF (Type 3)<br/>ZK Proof Generation<br/>Anonymous Verification<br/>Cryptographic Operations"]
+        P4["📡 RELAYER (Type 4)<br/>Transaction Submission<br/>Gas Sponsorship<br/>Automated Execution"]
+        P5["⭐ PREMIUM (Type 5)<br/>Enhanced API Access<br/>Higher Rate Limits<br/>Advanced Features"]
+        P6["🔋 PRIVACY GAS (Type 6)<br/>Anonymous Gas Sponsorship<br/>ZK Pool Membership<br/>Private Execution"]
     end
     
-    subgraph Privacy[🔋 Privacy Gas Layer]
-        PGR[PrivacyGasRelay<br/>⚡ Transaction Execution]
-        Pool[External Privacy Pools<br/>🏊 Prepaid Gas Contracts]
-        Semaphore[Semaphore Identity<br/>🕶️ Anonymous Membership]
+    subgraph PrivacyLayer["🕶️ PRIVACY & ANONYMITY LAYER"]
+        Semaphore["Semaphore Identity System<br/>🧮 Anonymous Membership<br/>🏊 Privacy Pool Integration<br/>🔒 Zero Identity Leakage"]
+        Commitments["Commitment Generation<br/>📝 Hash(data + salt + timestamp)<br/>🔒 No Direct Linkage<br/>✅ Cryptographic Integrity"]
+        ZKProofs["ZK Proof System<br/>🧮 Anonymous Verification<br/>✅ Membership Proofs<br/>🔐 Ownership Proofs"]
     end
     
+    subgraph ClientSide["💾 CLIENT-SIDE ARCHITECTURE"]
+        Encryption["SecureStorageManager<br/>🔒 AES-GCM Encryption<br/>🔑 PBKDF2 Key Derivation<br/>🛡️ Web Crypto API"]
+        Hooks["useSecureStealthPermissions<br/>🔑 Client-Side Encryption<br/>📝 Commitment Generation<br/>✅ Integrity Verification"]
+        UI["SecurePermissionManager<br/>🛡️ Security Dashboard<br/>📊 Privacy Monitoring<br/>🔐 Anonymous Controls"]
+    end
+    
+    subgraph Standards["🌐 STANDARDS COMPLIANCE"]
+        ERC5564["ERC-5564 Stealth Addresses<br/>📬 Standard Compliance<br/>🌐 Ecosystem Compatibility<br/>📱 Wallet Integration"]
+        ERC6538["ERC-6538 Registry<br/>📋 Meta-Address Storage<br/>🔍 Public Discoverability<br/>🛠️ SDK Integration"]
+        ERC1155["ERC-1155 Multi-Token<br/>🎫 Permission Tokens<br/>⏰ Time-Limited Access<br/>🔢 Usage-Based Limits"]
+    end
+    
+    %% Core Architecture Connections
     SPR --> VKD
-    SPR --> ERC
-    VKD -.-> Keystore
-    VKD -.-> Verifier
-    VKD -.-> Factory
+    SPR --> PGR
+    VKD --> Keystore
+    VKD --> Verifier
+    VKD --> Factory
     
+    %% Permission System Integration
     SPR --> P1
-    SPR --> P2  
+    SPR --> P2
     SPR --> P3
     SPR --> P4
     SPR --> P5
+    SPR --> P6
     
-    classDef core fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    %% Privacy Layer Integration
+    P6 --> Semaphore
+    SPR --> Commitments
+    PGR --> ZKProofs
+    Semaphore --> ZKProofs
+    
+    %% Client-Side Integration
+    Hooks --> SPR
+    Hooks --> Encryption
+    UI --> Hooks
+    Encryption --> Commitments
+    
+    %% Standards Compliance
+    SPR --> ERC1155
+    VKD --> ERC5564
+    SPR --> ERC6538
+    
+    %% Security Flow
+    Commitments -.->|"Anonymous Verification"| ZKProofs
+    ZKProofs -.->|"Validates"| SPR
+    Encryption -.->|"Protects"| Semaphore
+    
+    %% Privacy Protection Flow
+    P6 -.->|"Anonymous Gas"| PGR
+    PGR -.->|"ZK Execution"| Semaphore
+    Semaphore -.->|"Pool Membership"| ZKProofs
+    
+    %% Styling
+    classDef secure fill:#e8f5e8,stroke:#2e7d32,stroke-width:3px
     classDef integration fill:#e1f5fe,stroke:#01579b,stroke-width:2px
     classDef permissions fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    classDef privacy fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef clientside fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    classDef standards fill:#e0f2f1,stroke:#00695c,stroke-width:2px
     
-    class SPR,VKD,ERC core
+    class SPR,VKD,PGR secure
     class Keystore,Verifier,Factory integration
-    class P1,P2,P3,P4,P5 permissions
+    class P1,P2,P3,P4,P5,P6 permissions
+    class Semaphore,Commitments,ZKProofs privacy
+    class Encryption,Hooks,UI clientside
+    class ERC5564,ERC6538,ERC1155 standards
 ```
 
 ---

@@ -47,14 +47,14 @@ const privacyPoolSecret = semaphoreIdentity.commitment; // This is the ZK-secret
 
 ## 📊 **System Architecture Overview**
 
-### **1. Original Keystore System** (Foundation Layer)
+### **1. Secure Keystore Foundation** (Root Authority Layer)
 ```mermaid
 graph LR
-    A[Private Key Generation] --> B[Public Key Derivation]
-    B --> C[Merkle Tree Storage]
-    C --> D[ZK Proof Generation]
-    D --> E[Stealth Safe Deployment]
-    E --> F[Private Transactions]
+    A["🔑 Private Key Generation<br/>Client-Side Only"] --> B["📋 Public Key Derivation<br/>Cryptographic Operations"]
+    B --> C["🌳 Merkle Tree Storage<br/>On-Chain Public Keys"]
+    C --> D["🧮 ZK Proof Generation<br/>Anonymous Verification"]
+    D --> E["🔐 Stealth Safe Deployment<br/>Privacy-Preserving Accounts"]
+    E --> F["🕶️ Anonymous Transactions<br/>Zero Identity Linkage"]
 ```
 
 **Purpose**: Privacy-preserving key management and stealth address generation
@@ -64,13 +64,13 @@ graph LR
 - ZK proofs (ownership verification)
 - Stealth safes (transaction execution)
 
-### **2. EVMAuth Permission Layer** (Identity & Access Layer)
+### **2. Secure EVMAuth Permission Layer** (Privacy & Access Control)
 ```mermaid
 graph LR
-    G[Keystore Integration] --> H[Soulbound Token Mint]
-    H --> I[Permission Token Generation]
-    I --> J[App Authorization]
-    J --> K[Granular Access Control]
+    G["🔗 Secure Keystore Integration<br/>Commitment-Based Linking"] --> H["🎫 Anonymous Token System<br/>Private Mappings Only"]
+    H --> I["🕶️ Anonymous Permission Generation<br/>App Commitment Creation"]
+    I --> J["🔐 Secure App Authorization<br/>ZK Proof Validation"]
+    J --> K["📊 Private Usage Tracking<br/>Encrypted Monitoring"]
 ```
 
 **Purpose**: Identity binding and granular permission management
@@ -80,13 +80,13 @@ graph LR
 - App grants (time-limited permissions)
 - Access management (fine-grained control)
 
-### **3. Prepaid Gas Privacy System** (Anonymous Gas Layer)
+### **3. Privacy Gas Layer** (Anonymous Transaction Execution)
 ```mermaid
 graph LR
-    L[Semaphore Identity] --> M[Privacy Pool Entry]
-    M --> N[Anonymous Gas Deposits]
-    N --> O[ZK Gas Authorization]
-    O --> P[Private Transaction Execution]
+    L["🧮 Semaphore Identity<br/>Anonymous Membership"] --> M["🏊 Privacy Pool Integration<br/>Anonymous Deposits"]
+    M --> N["🔋 Anonymous Gas Management<br/>Commitment-Based Tracking"]
+    N --> O["⚡ ZK Gas Authorization<br/>Zero Knowledge Proofs"]
+    O --> P["🕶️ Private Transaction Execution<br/>Complete Anonymity"]
 ```
 
 **Purpose**: Anonymous gas sponsorship for stealth transactions
